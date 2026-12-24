@@ -43,7 +43,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <section class="scr" id="title"><div>
 <h1>Against Modern Pintxopote</h1>
 <p>Seis bares. Un barrio. Cero espumas de tortilla. Defiende el pintxopote de toda la vida.</p>
-<div class="row"><button class="b y" id="play">Jugar</button><button class="b" id="cont" hidden style="background:#22131c;box-shadow:0 5px 0 #000">Continuar ruta</button><button class="b" id="mulb" style="background:#1f7a4d;box-shadow:0 5px 0 #0f4a2c">Multijugador</button><button class="b" id="evo" style="background:#120a10;box-shadow:0 5px 0 #000;color:#ff8a5a">RenoRock · 26 dic</button></div>
+<p id="gira">Gira el móvil: se juega mejor en horizontal.</p><div class="row"><button class="b y" id="play">Jugar</button><button class="b" id="cont" hidden style="background:#22131c;box-shadow:0 5px 0 #000">Continuar ruta</button><button class="b" id="mulb" style="background:#1f7a4d;box-shadow:0 5px 0 #0f4a2c">Multijugador</button><button class="b" id="evo" style="background:#120a10;box-shadow:0 5px 0 #000;color:#ff8a5a">RenoRock · 26 dic</button></div>
 </div></section>
 <style>
 #pick{background:var(--green);color:#fff}
@@ -80,7 +80,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <section class="scr" id="album" hidden><div>
 <h2>Tu ruta</h2><div id="rk1" class="rk" hidden></div><div id="card"></div>
 <p>Muévete con la cruceta o las flechas. El botón A (o espacio) entra en los bares; en la calle grita «¡Aúpa!» y espanta a los modernos, que te quitan 1 €. Cada bar tiene su propio minijuego y cuesta 2 €. Recoge monedas si te quedas sin nada.</p>
-<div class="row"><button class="b" id="res">Seguir</button><button class="b y" id="quit">Dejar la ruta</button></div>
+<div class="row"><button class="b" id="res">Seguir</button><button class="b y" id="full" hidden>Pantalla completa</button><button class="b y" id="quit">Dejar la ruta</button></div>
 </div></section>
 <section class="scr" id="win" hidden><div>
 <h2>¡Ruta completada!</h2><p id="wt" style="font-size:20px"></p><div id="wu"></div><div id="rk2" class="rk" hidden></div>
@@ -137,12 +137,26 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #pad{height:186px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 26px 18px;background:var(--tor);border-top:6px solid var(--ink)}
 #dp{width:154px;height:154px;position:relative;touch-action:none}
 #dp::before,#dp::after{content:"";position:absolute;background:var(--ink)}
-#dp::before{inset:0 51px}#dp::after{inset:51px 0}
-#dp i{position:absolute;z-index:1;width:16px;height:16px;background:var(--tor);left:69px;top:69px}
+#dp::before{inset:0 33.1%}#dp::after{inset:33.1% 0}
+#dp i{position:absolute;z-index:1;width:16px;height:16px;background:var(--tor);left:calc(50% - 8px);top:calc(50% - 8px)}
 #A{width:104px;height:104px;border:0;background:var(--red);color:#fff;font:34px "Press Start 2P",monospace;box-shadow:0 7px 0 #74101b;clip-path:polygon(14% 0,86% 0,86% 7%,93% 7%,93% 14%,100% 14%,100% 86%,93% 86%,93% 93%,86% 93%,86% 100%,14% 100%,14% 93%,7% 93%,7% 86%,0 86%,0 14%,7% 14%,7% 7%,14% 7%);touch-action:none}
 #A:active{background:#8f1522}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+#stage,#pad,#dp,#A,#cv,#hud{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#gira{display:none;font-weight:600}
+/* móvil en horizontal: cruceta a la izquierda, juego en el centro, A a la derecha */
+@media(orientation:landscape) and (pointer:coarse){
+body{flex-direction:row;align-items:stretch}#pad:not([hidden]){display:contents}
+#dp{order:0;flex:none;width:clamp(132px,43vh,190px);height:clamp(132px,43vh,190px);align-self:flex-end;margin:0 14px max(18px,9vh) 26px}
+#stage{order:1}#pad:not([hidden])~*{order:3}
+#A{order:2;flex:none;width:clamp(88px,29vh,124px);height:clamp(88px,29vh,124px);align-self:flex-end;margin:0 26px max(34px,16vh) 16px}
+#stage:has(#hud:not([hidden])){border-inline:6px solid var(--ink)}
+#hud>*{min-height:40px;font-size:17px}#say{font-size:15px;padding:6px 11px;max-width:440px}
+#title>div{padding:14px 20px 18px}#title h1{font-size:25px}#title p{margin:8px 0 12px}
+}
+@media(orientation:portrait) and (pointer:coarse){#gira{display:block}}
 @media(hover:hover) and (pointer:fine){#pad{display:none}}
-@media(max-height:520px){#pad{height:130px;padding-block:4px}#dp{transform:scale(.75);transform-origin:left}#A{transform:scale(.8)}}
+@media(max-height:520px) and (orientation:portrait){#pad{height:130px;padding-block:4px}#dp{transform:scale(.75);transform-origin:left}#A{transform:scale(.8)}}
 </style>
 <div id="pad" hidden><div id="dp" role="group" aria-label="Cruceta"><i id="kn"></i></div><button id="A" aria-label="Acción">A</button></div>
 <script>
@@ -335,10 +349,19 @@ const DK={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'
 addEventListener('keydown',e=>{const k=DK[e.key]||DK[e.key.toLowerCase()];if(mode==='walk'||mode==='bar'){if(k){keys[k]=1;e.preventDefault()}if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();act()}if(e.key==='Escape')menu()}else if(mode==='menu'&&e.key==='Escape')resume()});
 addEventListener('keyup',e=>{const k=DK[e.key]||DK[e.key.toLowerCase()];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;jx=jy=0});
-const dp=$('dp'),mv=e=>{const r=dp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,l=Math.hypot(x,y);if(l<.18){jx=jy=0}else{const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;jx=Math.cos(a);jy=Math.sin(a)}$('kn').style.transform=`translate(${jx*46}px,${jy*46}px)`};
-dp.onpointerdown=e=>{e.preventDefault();dp.setPointerCapture(e.pointerId);mv(e)};dp.onpointermove=e=>{if(dp.hasPointerCapture(e.pointerId))mv(e)};
-dp.onpointerup=dp.onpointercancel=()=>{jx=jy=0;$('kn').style.transform=''};
-$('A').onpointerdown=e=>{e.preventDefault();wake();act()};
+const dp=$('dp'),mv=e=>{const r=dp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,l=Math.hypot(x,y);if(l<.18){jx=jy=0}else{const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;jx=Math.cos(a);jy=Math.sin(a)}$('kn').style.transform=`translate(${jx*dp.offsetWidth*.3}px,${jy*dp.offsetWidth*.3}px)`};
+let pid=null;const dIni=e=>{e.preventDefault();pid=e.pointerId;mv(e)},aIni=e=>{e.preventDefault();wake();act()},dFin=e=>{if(e.pointerId!==pid)return;pid=null;jx=jy=0;$('kn').style.transform=''};
+dp.onpointerdown=dIni;addEventListener('pointermove',e=>{if(e.pointerId===pid)mv(e)});addEventListener('pointerup',dFin);addEventListener('pointercancel',dFin);$('A').onpointerdown=aIni;
+// en horizontal también vale tocar en los laterales, sin acertar de lleno en la cruz o en la A
+document.body.addEventListener('pointerdown',e=>{if($('pad').hidden||e.target!==document.body&&e.target!==$('pad'))return;const r=$('stage').getBoundingClientRect();if(e.clientX<r.left||(r.width>=innerWidth-20&&e.clientX<innerWidth/2))dIni(e);else aIni(e)});
+// nada de menús del móvil al mantener pulsado (copiar, buscar, guardar imagen…)
+const TXT=e=>e.target.closest?.('input,textarea');for(const t of['contextmenu','selectstart','dragstart'])document.addEventListener(t,e=>{if(!TXT(e))e.preventDefault()});
+for(const t of['touchstart','touchmove'])document.addEventListener(t,e=>{if(!$('pad').hidden&&!e.target.closest?.('button:not(#A),.scr')&&e.cancelable)e.preventDefault()},{passive:false});
+for(const t of['gesturestart','dblclick'])document.addEventListener(t,e=>e.preventDefault());
+const TACTIL=matchMedia('(pointer:coarse)').matches;let wl=null;
+async function pantalla(){if(!TACTIL)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch{}try{await screen.orientation?.lock?.('landscape')}catch{}try{wl=await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',async()=>{if(wl&&!document.hidden)try{wl=await navigator.wakeLock.request('screen')}catch{}});
+if(TACTIL&&document.documentElement.requestFullscreen)$('full').hidden=false;$('full').onclick=pantalla;for(const b of['play','cont','mulb','evo'])$(b).addEventListener('click',pantalla);
 $('cv').onpointerdown=()=>{if(mode==='bar')act()};
 
 const near=()=>BARS.find(b=>Math.hypot(b.x-P.x,b.y-P.y)<18);
