@@ -480,20 +480,44 @@ const GAMES=[
   s.a=s.a.filter(i=>i.y<222);if(s.p>=7&&s.o>=7)fin(s.e===0?3:s.e<3?2:1,'Pikas tostados y torreznos para toda la cuadrilla.');else if(s.T<=0)fin(0,'Se ha acabado la hornada y el plato está a medias.')},
  draw(s,m){wall('#1c5a35','#236b40',m.b);R('#22131c',-200,40,600,3);R('#b8733a',-200,43,600,9);man(cam(0),{d:'d'},90,43);time(s.T,32);for(const i of s.a)it(i.k,i.x,i.y);
   R('#b8733a',-200,214,600,90);man(me(),{d:'u'},s.x,222);R('#22131c',s.x-19,192,38,5);R('#fff',s.x-18,193,36,3);it('pika',24,62);txt(s.p+'/7',46,62,10);it('torr',132,62);txt(s.o+'/7',154,62,10)}},
-{ // EL CANTO DEL CUCO
- n:'¿Qué habéis pedido?',h:'Pides vinos y croquetas, pero la camarera no se entera. Pulsa A solo cuando la bandeja traiga justo tu pedido.',
- init(){const s={r:0,e:0,q:0};this.ped(s);return s},
+{ // EL CANTO DEL CUCO: tres pruebas seguidas
+ n:'El menú del Cuco',h:'Tres pruebas seguidas: que la camarera acierte el pedido, servir el vino en su punto y cazarle las croquetas al cuco.',
+ C:[['1. El pedido','La camarera no se entera. Pulsa A solo cuando la bandeja traiga justo lo que pides.'],['2. El vino','Sírvelo tú, que ella se despista. Pulsa A para parar cuando el vino esté entre las dos rayas.'],['3. El cuco','Sale por la izquierda, arriba o la derecha. Pulsa esa flecha si trae croqueta. Si trae café, ni tocarlo.']],
+ init(){const s={f:0,card:1,ct:0,e:0,r:0,cu:0};this.ped(s);return s},
  ped(s){s.v=ri(1,3);s.c=ri(1,4);s.k=ri(1,3);s.j=0;this.tray(s)},
  tray(s){s.t=0;s.ok=s.j===s.k;s.say=HUH[ri(0,HUH.length-1)];if(s.ok)s.b=[...Array(s.v).fill('vino'),...Array(s.c).fill('croq')];else if(Math.random()<.3)s.b=Array(ri(2,5)).fill(['cafe','sopa','hela'][ri(0,2)]);else{let v,c;do{v=ri(1,3);c=ri(1,4)}while(v===s.v&&c===s.c);s.b=[...Array(v).fill('vino'),...Array(c).fill('croq')]}s.hit=0},
- step(s,dt){s.t+=dt;const D=2.5-s.r*.35;if(s.hit){if(s.t>.9){if(s.hit===1){if(++s.r>=3)return fin(s.e+s.q===0?3:s.e+s.q<3?2:1,'Vinos y croquetas en la mesa. Ella sigue sin saber cómo.');this.ped(s)}else if(s.e>=3)fin(0,'Acabas con seis cafés y una sopa. Nadie sabe por qué.');else{s.j++;if(s.j>s.k)s.k=s.j+ri(0,2);this.tray(s)}}return}
-  if(s.t>D){if(s.ok){s.q++;s.k=s.j+ri(2,3)}s.j++;this.tray(s)}},
- act(s){if(s.hit||s.t<.25)return;s.t=0;s.hit=s.ok?1:2;if(!s.ok)s.e++;sfx(s.ok?'ok':'hit')},
- draw(s,m){wall('#7a2430','#8a2c38',m.b);const D=2.5-s.r*.35,x=s.hit?90:s.t<.25?90-(.25-s.t)*600:s.t>D-.2?90+(s.t-D+.2)*700:90;
-  if(!s.hit&&x===90||s.hit){const T=s.hit===1?'¡Ah, eso! Pues toma.':s.hit===2?'¿No? Si lo has dicho tú.':s.say,L=wrap(T,130,10);box(20,30,140,8+L.length*12);L.forEach((l,i)=>txt(l,90,40+i*12,10,'#22131c',null))}
-  man(cam(1),{d:'d'},x,112,2);const w=s.b.length*17;R('#22131c',x-w/2-5,122,w+10,5);R('#cfd6de',x-w/2-4,123,w+8,3);s.b.forEach((k,i)=>it(k,x-w/2+8+i*17,k==='croq'?117:114));
-  R('#22131c',-200,138,600,3);R('#e0a24a',-200,141,600,8);R('#b8733a',-200,149,600,200);
-  box(16,158,112,34);txt('Tu pedido',72,166,9,'#c4202f',null);txt(s.v+' ×',34,181,11,'#22131c',null);it('vino',54,181);txt(s.c+' ×',84,181,11,'#22131c',null);it('croq',106,181);man(me(),{d:'u'},150,206,2);
-  txt(`Ronda ${Math.min(3,s.r+1)}/3   Fallos ${s.e}/3`,80,206,10)}},
+ copa(s){s.n=0;s.p=0;s.m=.5+Math.random()*.32;s.t=0;s.q=HUH[ri(0,HUH.length-1)]},
+ puerta(s){let d;do d=ri(0,2);while(d===s.d&&Math.random()<.6);s.d=d;s.malo=s.i>0&&Math.random()<.27;s.t=0;s.z=0;if(ac){const t=ac.currentTime;tone(659,t,.1,'square',.06);tone(523,t+.12,.14,'square',.06)}},
+ mal(s){s.e++;sfx('hit')},
+ sig(s){s.f++;s.card=1;s.ct=0;s.i=0;sfx('perf');if(s.f===1)this.copa(s);if(s.f===2){s.d=-1;s.g=0;this.TOT=12}},
+ step(s,dt,dx,dy){s.cu+=dt;s.ct+=dt;const a=ed(s,dx,dy);if(s.e>=6)return fin(0,'Seis cafés, el vino por el suelo y el cuco riéndose. Nadie sabe por qué.');if(s.card)return;s.t+=dt;
+  if(s.f===0){const D=2.4-s.r*.4;if(s.hit){if(s.t>.9){if(s.hit===1){if(++s.r>=2)return this.sig(s);this.ped(s)}else{s.j++;if(s.j>s.k)s.k=s.j+ri(0,2);this.tray(s)}}return}if(s.t>D){if(s.ok){this.mal(s);s.k=s.j+ri(2,3)}s.j++;this.tray(s)}}
+  else if(s.f===1){if(s.p){if(s.t>1){if(++s.i>=3)return this.sig(s);this.copa(s)}return}if(s.t<.5)return;s.n+=(.36+s.i*.13)*(1+Math.sin(s.cu*5)*.35)*dt;if(s.n>=1){s.n=1;s.p=2;s.t=0;s.tx='¡Se desborda!';this.mal(s)}}
+  else{const V=Math.max(.62,1.25-s.i*.055);if(s.d<0){if(s.t>.5)this.puerta(s);return}
+   if(!s.z){const q=a[0]<0?0:a[1]<0?1:a[0]>0?2:-1;if(q>=0){if(q===s.d&&!s.malo){s.z=1;s.g++;sfx('coin')}else{s.z=2;this.mal(s)}s.t=Math.max(s.t,V)}else if(s.t>V){s.z=s.malo?3:4;if(!s.malo)this.mal(s)}}
+   else if(s.t>V+.38){if(++s.i>=this.TOT)return fin(s.e<2?3:s.e<4?2:1,`${s.g} croquetas al cuco y ${s.e} ${s.e===1?'fallo':'fallos'} en todo el menú.`);this.puerta(s)}}},
+ act(s){if(s.card){if(s.ct>.35){s.card=0;s.t=0;sfx('ok')}return}
+  if(s.f===0){if(s.hit||s.t<.25)return;s.t=0;s.hit=s.ok?1:2;s.ok?sfx('ok'):this.mal(s)}
+  else if(s.f===1&&!s.p&&s.t>.5){const o=Math.abs(s.n-s.m),A=.075+me()[10]*.012;s.t=0;s.p=1;if(o<A){s.tx=o<A*.4?'¡En su punto!':'¡Bien servido!';sfx(o<A*.4?'perf':'ok')}else{s.p=2;s.tx=s.n<s.m?'¡Roñoso!':'¡Te has pasado!';this.mal(s)}}},
+ cuco(x,y,k,f=1){const q=(a,b,w,h,c)=>R(c,f>0?x+a:x-a-w,y+b,w,h),O='#22131c';q(-9,-10,15,13,O);q(-8,-9,13,11,'#3a9bbf');q(-6,-3,8,5,'#9ad7ee');q(-13,-5,6,4,O);q(-12,-4,5,2,'#24607a');q(0,-17,12,11,O);q(1,-16,10,9,'#3a9bbf');q(3,-20,2,4,'#e0302a');q(6,-21,2,5,'#e0302a');q(6,-14,4,4,'#fff');q(8,-13,2,2,O);q(11,-12,7,5,O);q(11,-11,6,3,'#ffc928');q(-4,3,2,4,'#ffc928');q(1,3,2,4,'#ffc928');if(k)it(k,x+(f>0?22:-22),y-9)},
+ draw(s,m){wall('#7a2430','#8a2c38',m.b);
+  if(s.f===0){const D=2.4-s.r*.4,x=s.hit?90:s.t<.25?90-(.25-s.t)*600:s.t>D-.2?90+(s.t-D+.2)*700:90;
+   if(!s.hit&&x===90||s.hit){const T=s.hit===1?'¡Ah, eso! Pues toma.':s.hit===2?'¿No? Si lo has dicho tú.':s.say,L=wrap(T,130,10);box(20,30,140,8+L.length*12);L.forEach((l,i)=>txt(l,90,40+i*12,10,'#22131c',null))}
+   man(cam(1),{d:'d'},x,112,2);const w=s.b.length*17;R('#22131c',x-w/2-5,122,w+10,5);R('#cfd6de',x-w/2-4,123,w+8,3);s.b.forEach((k,i)=>it(k,x-w/2+8+i*17,k==='croq'?117:114));
+   R('#22131c',-200,138,600,3);R('#e0a24a',-200,141,600,8);R('#b8733a',-200,149,600,200);box(16,158,112,34);txt('Tu pedido',72,166,9,'#c4202f',null);txt(s.v+' ×',34,181,11,'#22131c',null);it('vino',54,181);txt(s.c+' ×',84,181,11,'#22131c',null);it('croq',106,181);man(me(),{d:'u'},150,206,2)}
+  else if(s.f===1){R('#22131c',-200,190,600,3);R('#e0a24a',-200,193,600,8);R('#b8733a',-200,201,600,200);man(cam(1),{d:'d'},30,190,1.8);{const L=wrap(s.q,62,8.5);box(4,102,64,L.length*10+7);L.forEach((l,i)=>txt(l,36,110+i*10,8.5,'#22131c',null))}man(me(),{d:'s',f:1},158,190,1.8);
+   const X=68,Y=74,Wd=50,H=78,y=Y+H*(1-s.n),ab=t=>t>H-14?(t-H+14)*.9:0;for(let j=-2;j<H+2;j++){const a=ab(j);R('#22131c',X-2+a,Y+j,Wd+4-a*2,1)}for(let j=0;j<H;j++){const a=ab(j);R('#e8f2f6',X+a,Y+j,Wd-a*2,1);if(Y+j>=y){R('#8a1838',X+a,Y+j,Wd-a*2,1);R('#c43a5a',X+a+2,Y+j,3,1)}}if(s.n>.02)R('#d8506e',X+ab(y-Y),y,Wd-ab(y-Y)*2,2);R('#ffffff',X+4,Y+4,3,H-24);R('#22131c',X+Wd/2-3,Y+H+2,6,28);R('#e8f2f6',X+Wd/2-1,Y+H+2,2,28);R('#22131c',X+6,Y+H+28,Wd-12,6);R('#e8f2f6',X+7,Y+H+29,Wd-14,3);
+   const A=.075+me()[10]*.012;for(const q of[s.m-A,s.m+A]){const v=Y+H*(1-q);R('#ffc928',X-9,v-1,Wd+18,2)}txt('◄',X+Wd+15,Y+H*(1-s.m),10,'#ffc928');
+   if(!s.p&&s.t>.5){R('#8a1838',91,58,4,y-58);R('#c43a5a',92,58,1,y-58)}g.save();g.translate(93,56);g.rotate(s.p||s.t<.5?1.2:2.1);R('#22131c',-6,-2,12,30);R('#1c5a35',-5,-1,10,28);R('#fff4d2',-5,8,10,11);R('#22131c',-3,-12,6,11);R('#1c5a35',-2,-11,4,10);g.restore();
+   if(s.p===2&&s.n>=1)for(let i=0;i<8;i++)R('#8a1838',X-6+i*8,Y+ (clock*90+i*17)%70,3,5);if(s.p)txt(s.tx,90,36,14,s.p===1?'#9af0b0':'#ff8a94')}
+  else{R('#22131c',30,40,120,152);R('#8a5228',32,42,116,148);for(let y=50;y<188;y+=11)R('#7a4520',32,y,116,1);for(let i=0;i<32;i++){R('#22131c',90-i*2.2-3,28+i*.6,4.4*i+6,1)}for(let i=0;i<30;i++)R('#1c6a45',90-i*2.2,29+i*.6,4.4*i,1);
+   R('#22131c',66,116,48,48);R('#fff4d2',69,119,42,42);for(let i=0;i<12;i++){const a=i*.5236;R('#22131c',90+Math.cos(a)*17-1,140+Math.sin(a)*17-1,2,2)}for(let i=0;i<13;i++){R('#22131c',89+Math.cos(clock*2)*i,139+Math.sin(clock*2)*i,2,2);if(i<8)R('#c4202f',89+Math.cos(clock*.4)*i,139+Math.sin(clock*.4)*i,2,2)}const pe=Math.sin(clock*4)*10;R('#22131c',89+pe*.5,165,2,16);R('#ffc928',86+pe,179,8,8);
+   const Q=[[38,100],[76,64],[114,100]];Q.forEach(([x,y],i)=>{const on=i===s.d&&s.z!==3&&!s.card;R('#22131c',x-2,y-2,32,34);R(on?'#3a1a20':'#c9803c',x,y,28,30);if(!on){R('#a8622c',x+13,y,2,30);R('#ffc928',x+10,y+14,2,3);R('#ffc928',x+16,y+14,2,3)}});
+   if(s.d>=0&&!s.card&&s.z!==3){const[x,y]=Q[s.d],k=Math.min(1,s.t*9),f=s.d===2?1:-1;this.cuco(x+14+f*k*(s.d===1?0:7),y+27,s.z===1?null:s.malo?'cafe':'croq',f);if(s.z===1)it('croq',x+14,y+30+(s.t%1)*60);if(!s.z&&s.t<.5)txt('¡Cu-cú!',x+14,y-9,11,'#ffe07a')}
+   if(s.z===2||s.z===4)txt(s.malo?'¡Café no!':s.z===4?'¡Se escapa!':'¡Por ahí no!',90,205,13,'#ff8a94');else if(s.z===1)txt('¡Ñam!',90,205,13,'#9af0b0');man(me(),{d:'u'},90,226,1.4);txt('◄',20,118,16,'#ffc928');txt('▲',122,70,14,'#ffc928');txt('►',160,118,16,'#ffc928');it('croq',18,206);txt(s.g,38,206,12);txt(`${Math.min(this.TOT,s.i+1)}/${this.TOT}`,160,206,10)}
+  if(s.f<2)txt(s.f?`Copa ${Math.min(3,s.i+1)}/3`:`Pedido ${Math.min(2,s.r+1)}/2`,s.f?90:50,s.f?212:206,10);
+  if(m.ph==='play'){for(let i=0;i<6;i++)R(i<6-s.e?'#ff3a6a':'#4a1a24',134+i*7,25,5,4)}
+  if(s.card&&m.ph==='play'){g.fillStyle='#22131caa';g.fillRect(-200,-100,600,500);const c=this.C[s.f],L=wrap(c[1],144,10.5);box(10,62,160,34+L.length*13);txt(c[0],90,77,15,'#c4202f',null);L.forEach((l,i)=>txt(l,90,96+i*13,10.5,'#22131c',null));if(clock*2%2<1.4)txt('A: vamos',90,112+L.length*13,12,'#ffe07a')}}},
 { // BODEGA BAT: torre de ingredientes; lo que sobresale se corta y la siguiente capa llega igual de corta
  n:'El Alberto más alto',h:'Apila queso, tomate y cecina con A. Lo que sobresalga se cae y la siguiente capa llega igual de corta. No hay límite: sigues mientras quede ingrediente.',
  Q:['que','tom','cec'],H:8,Y0:184,
