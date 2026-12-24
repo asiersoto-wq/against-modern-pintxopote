@@ -1522,7 +1522,7 @@ const show=m=>{mode=m;[['title','title'],['pick','pick'],['album','menu'],['win'
 const hud=()=>{$('eur').innerHTML=S.run.e+'&nbsp;<span style="font-family:sans-serif">€</span>';$('nb').textContent=`${S.run.o.length}/${S.run.n}${M?"":" bares"}`};
 let sel=0;
 // Xabi: se apunta, carga… y al final no queda
-const XABI=['Xabi','Este finde sí que sale. Seguro.','#eab08a','#3a2418','corto','#2a8a8a','#39393f','mochila',3,3,3];let xSel=0,xOn=0;
+const XABI=['Xabi','Este finde sí que sale. Seguro.','#eab08a','#cf9a74','calvo','#2a8a8a','#39393f','mochila',3,3,3];let xSel=0,xOn=0;
 function xabi(){if(xOn)return;const y=++xabi.n;xOn=1;sfx('ok');const e=$('xb'),t0=performance.now(),fin=()=>{if(!xOn||y!==xabi.n)return;xOn=0;e.hidden=true;xSel=0;if(mode==='pick')pick()};$('xc').replaceChildren(pic(XABI));e.className='';e.hidden=false;e.onclick=null;
  const f=()=>{if(!xOn)return;if(mode!=='pick'&&mode!=='mul'){xOn=0;e.hidden=true;return}const t=(performance.now()-t0)/5000;if(t<1){$('xt').textContent='Cargando'+'.'.repeat(1+Math.floor(t*12)%3);$('xp').firstChild.style.width=Math.min(99,Math.round(100*(1-(1-t)**2.6)))+'%';setTimeout(f,80)}else{e.className='no';$('xt').textContent='Nada, que al final no quedo';sfx('hit');e.onclick=fin;setTimeout(fin,3000)}};f()}
 xabi.n=0;
