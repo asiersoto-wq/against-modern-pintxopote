@@ -7,4 +7,4 @@ Juego de 8 bits en una sola página: ruta de pintxopote por el barrio, 14 person
 
 ## Multijugador
 
-Las salas pasan por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y shiftr.io), así que funcionan entre redes distintas. Se usan varios a la vez por si alguno falla. Solo viaja el estado de la partida: personaje, posición, bares y peleas. No es privado: quien sepa el código puede verlo.
+Las salas pasan por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y shiftr.io), así que funcionan entre redes distintas. Se usan varios a la vez por si alguno falla. Solo viaja el estado de la partida: personaje, posición, bares, peleas y los últimos mensajes del chat. No es privado: quien sepa el código puede verlo y leer el chat.
