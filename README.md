@@ -1,6 +1,6 @@
 # Against Modern Pintxopote
 
-Juego de 8 bits en una sola página: ruta de pintxopote por el barrio, 14 personajes, minijuegos, el evento RenoRock y multijugador con salas de 4 letras.
+Juego de 8 bits en una sola página: ruta de pintxopote por el barrio, 14 personajes, minijuegos, el evento RenoRock y multijugador con salas de 4 letras. En castellano y en euskera.
 
 - `index.html`: el juego completo (HTML, CSS y JavaScript, sin compilación).
 - `renorock.jpg`: cartel del evento.
