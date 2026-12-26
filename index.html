@@ -1449,7 +1449,7 @@ const huevoD=(x,y,z=1)=>{const b=(a,c,w,h,k)=>R(k,x+a*z,y+c*z,w*z,h*z);b(-9,-6,1
 function huevosGo(){P.mv=false;dor.ya=1;mode='bar';mg={no:1,ig:1,b:{k:'SIESTA',c:'#2456b8'},i:44,ph:'play',t:0,fails:0,r:0,msg:'',G:SIESTA};mg.s=SIESTA.init();$('say').hidden=true;sfx('door')}
 const SIESTA={esc:1,n:'Desayuno en la cara',h:'',P:[[-24,-4],[24,-4],[0,17]],
  init:()=>({f:0,ft:0,t:0,x:90,y:182,vx:0,vy:0,k:0,puesto:[0,0,0],su:0,T:26,ag:2.2,mi:0,cae:null,m:'',mt:0,mc:'#fff',fl:0,r:0}),
- cab:s=>[90+Math.sin(s.t*1.1)*(6+s.k*4),112+Math.sin(s.t*1.7)*(4+s.k*1.5)],
+ cab:s=>[90+Math.sin(s.t*1.0)*(5.5+s.k*2.5),112+Math.sin(s.t*1.6)*(4+s.k)],
  step(s,dt,dx,dy){s.t+=dt;s.ft+=dt;s.mt-=dt;s.fl-=dt;const A=ac?ac.currentTime:0;if(s.f===0){if(s.ft>6)this.ir(s,1);return}
   if((s.r-=dt)<=0&&s.f===1){s.r=2.1;tone(80,A,.55,'sawtooth',.035);tone(150,A+.8,.4,'sine',.03)}
   if(s.cae){s.cae.t+=dt;s.cae.v+=420*dt;s.cae.y+=s.cae.v*dt;if(s.cae.t>.7)s.cae=null}
@@ -1461,7 +1461,7 @@ const SIESTA={esc:1,n:'Desayuno en la cara',h:'',P:[[-24,-4],[24,-4],[0,17]],
  fin_(s){const g_=s.f===2;mode='walk';mg=null;const q=dor;dor=null;doT=38+Math.random()*25;if(g_){S.run.e+=2;S.run.hv=30;say('Marino sigue la ruta con el desayuno puesto y sin enterarse. +2 € de la porra.',4)}else say('Marino está despierto y no quiere saber nada de huevos.',3);hud();save()},
  act(s){if(s.f===0){if(s.ft>.4)this.ir(s,1);return}if(s.f>1){if(s.ft>.9)this.fin_(s);return}
   const[cx,cy]=this.cab(s),b=s.k<2,L=b?[0,1].filter(i=>!s.puesto[i]):[2];let e=-1,d=99;for(const i of L){const q=Math.hypot(cx+this.P[i][0]-s.x,cy+this.P[i][1]-s.y);if(q<d){d=q;e=i}}
-  if(s.mi>0&&s.mi<1){this.nota(s,.2)}if(s.f!==1)return;if(d<9){s.puesto[e]=1;s.k++;s.x=90;s.y=184;s.vx=s.vy=0;s.m=['¡Un huevo!','¡Huevos al plato!','¡Y de postre!'][s.k-1];s.mc='#9af0b0';s.mt=1;sfx('coin');if(s.k>2){this.ir(s,2);s.fl=.15;sfx('perf')}}
+  if(s.mi>0&&s.mi<1){this.nota(s,.2)}if(s.f!==1)return;if(d<11){s.puesto[e]=1;s.k++;s.x=90;s.y=184;s.vx=s.vy=0;s.m=['¡Un huevo!','¡Huevos al plato!','¡Y de postre!'][s.k-1];s.mc='#9af0b0';s.mt=1;sfx('coin');if(s.k>2){this.ir(s,2);s.fl=.15;sfx('perf')}}
   else{s.cae={k:s.k,x:s.x,y:s.y,v:-60,t:0};s.x=90;s.y=184;s.vx=s.vy=0;s.m=d<20?'¡Casi! Se resbala':'¡Ahí no!';s.mc='#ff8a94';s.mt=1;sfx('hit');this.nota(s,.3)}},
  cosa(k,x,y,z){k<2?huevoD(x,y,z):platanoD(x,y,z)},
  draw(s){const O='#22131c',c=KR[MAR],pi=c[2],pe=c[3],de=s.f===3;R('#2b3a5a',-200,-60,600,400);for(let i=0;i<9;i++)R('#33446a',-10+i*24,-60,12,400);R(O,8,58,164,150);R('#e8ecf6',10,60,160,146);R('#cfd8ec',10,186,160,20);for(let i=0;i<5;i++)R('#d9e0f2',22+i*32,64,3,120);
